@@ -1,0 +1,940 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>SANDEX-PLAYER + Iklan</title>
+<style>
+  body {
+    margin: 0;
+    background: linear-gradient(180deg,#1a2330,#334556);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 16px;
+  }
+  .app-wrapper {
+    display: flex;
+    justify-content: center;   /* center semua isi */
+    align-items: flex-start;
+    gap: 20px;
+    width: 100%;
+    max-width: 1600px;
+    margin: 0 auto;
+  }
+  .ads-col {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .ad-slot {
+    width: 300px;
+    height: 250px;
+    background: #f0f0f0;
+    border: 1px solid #ccc;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .player-wrapper {
+    flex: 0 1 auto;
+    display: flex;
+    justify-content: center;
+  }
+  @media (max-width: 1100px) {
+    .app-wrapper {
+      flex-direction: column;
+      align-items: center;
+    }
+    .ads-col {
+      flex-direction: row;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+  }
+</style>
+</head>
+<body>
+  <div class="app-wrapper">
+    <!-- Kolom kiri iklan -->
+    <div class="ads-col">
+      <div class="ad-slot">
+        <script async type="application/javascript" src="https://a.magsrv.com/ad-provider.js"></script>
+        <ins class="eas6a97888e2" data-zoneid="5721898"></ins>
+        <script>(AdProvider = window.AdProvider || []).push({"serve": {}});</script>
+      </div>
+      <div class="ad-slot">
+        <script async type="application/javascript" src="https://a.magsrv.com/ad-provider.js"></script>
+        <ins class="eas6a97888e2" data-zoneid="5721898"></ins>
+        <script>(AdProvider = window.AdProvider || []).push({"serve": {}});</script>
+      </div>
+	  <div class="ad-slot">
+        <script async type="application/javascript" src="https://a.magsrv.com/ad-provider.js"></script>
+        <ins class="eas6a97888e2" data-zoneid="5721898"></ins>
+        <script>(AdProvider = window.AdProvider || []).push({"serve": {}});</script>
+      </div>
+    </div>
+
+    <!-- Player di tengah -->
+    <div class="player-wrapper">
+      <!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Pemutar Musik - Gaya Winamp</title>
+<style>
+  :root{
+    --bg:#2d3947;
+    --panel:#d2d7df;
+    --bevel1:#ffffff;
+    --bevel2:#8b97a7;
+    --text:#0b1b2b;
+    --accent:#3b78ff;
+    --accent2:#2aa198;
+    --btn:#c9d0da;
+    --btnText:#14263a;
+  }
+  *{box-sizing:border-box;font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Helvetica,Arial,sans-serif}
+  body{
+    margin:0; background:linear-gradient(180deg,#1a2330,#334556);
+    color:#111; display:flex; min-height:100vh; align-items:center; justify-content:center; padding:16px;
+  }
+  /* Diperlebar agar tombol tidak nabrak */
+  .player{
+    width: 560px;             /* semula 420px */
+    max-width: 98vw;          /* tetap responsif */
+    background:var(--panel);
+    border:1px solid #56667a; box-shadow: 0 20px 40px rgba(0,0,0,.35);
+    border-radius:8px; overflow:hidden;
+  }
+  .topbar{
+    display:flex; align-items:center; justify-content:space-between;
+    background:linear-gradient(#dfe6ee,#b8c3d1);
+    border-bottom:2px solid var(--bevel2); padding:6px 8px;
+  }
+  .brand{font-weight:700; letter-spacing:.5px; color:#0e1e30}
+  .file-actions{display:flex; gap:6px; align-items:center}
+  .btn{
+    appearance:none; border:1px solid #7a8aa0; background:var(--btn); color:var(--btnText);
+    padding:6px 10px; border-radius:6px; cursor:pointer; font-weight:600;
+    box-shadow: inset 0 1px 0 var(--bevel1), inset 0 -1px 0 var(--bevel2);
+    white-space: nowrap;      /* teks tombol tidak pecah */
+  }
+  .btn.toggle.active{background:var(--accent); color:white; border-color:#1b4fd6}
+  .btn:hover{filter:brightness(1.05)}
+  .btn:active{transform:translateY(1px)}
+  .display{
+    padding:8px; background:linear-gradient(#cfd6df,#b8c1ce);
+    border-bottom:1px solid #7d8ba0;
+  }
+  .track-title{
+    height:24px; overflow:hidden; white-space:nowrap; text-overflow:ellipsis;
+    font-weight:700; color:#0a1a2a;
+  }
+  .time{display:flex; align-items:center; gap:8px}
+  .time span{width:48px; text-align:center; font-variant-numeric:tabular-nums; color:#0b1b2b}
+  input[type="range"]#progress{flex:1}
+
+  /* Spectrum Visualizer */
+  .spectrum-container {
+    padding: 8px;
+    background: linear-gradient(#1a2330, #0f1418);
+    border-bottom: 1px solid #7d8ba0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  
+  #spectrumCanvas {
+    flex: 1;
+    width: 100%;
+    height: 80px;
+    background: linear-gradient(180deg, #0a0e14, #151b24);
+    border: 1px solid #2a3545;
+    border-radius: 4px;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.3);
+    display: block;
+  }
+  
+  .spectrum-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  
+  .spectrum-btn {
+    appearance: none;
+    border: 1px solid #3a4555;
+    background: linear-gradient(#2a3545, #1a2330);
+    color: #aabbd0;
+    padding: 4px 8px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+    min-width: 70px;
+  }
+  
+  .spectrum-btn.active {
+    background: linear-gradient(#3b78ff, #2a5fd0);
+    color: white;
+    border-color: #1b4fd6;
+  }
+  
+  .spectrum-btn:hover {
+    filter: brightness(1.1);
+  }
+
+  /* Kontrol: bisa wrap supaya tidak saling tindih */
+  .controls{
+    display:flex; align-items:center; gap:8px; padding:8px; border-bottom:1px solid #7d8ba0;
+    flex-wrap: wrap;          /* baris baru jika sempit */
+    row-gap: 8px;
+  }
+  .controls button{
+    appearance:none; border:1px solid #7a8aa0; background:var(--btn); color:var(--btnText);
+    padding:8px 10px; border-radius:6px; cursor:pointer; min-width:40px;
+    box-shadow: inset 0 1px 0 var(--bevel1), inset 0 -1px 0 var(--bevel2);
+    white-space: nowrap;      /* jaga teks tombol */
+  }
+  .controls button:disabled{opacity:.5; cursor:not-allowed}
+  .vol{
+    margin-left:auto; display:flex; align-items:center; gap:6px;
+    flex: 1 1 220px;          /* area volume fleksibel melebar/menyempit */
+    min-width: 180px;         /* minimal ruang agar tidak menabrak tombol */
+  }
+
+  .eq{padding:8px; border-bottom:1px solid #7d8ba0; background:linear-gradient(#dce2ea,#c4cbd7)}
+  .eq-header{display:flex; align-items:center; gap:8px; margin-bottom:6px}
+  .eq-header span{font-weight:700}
+  .eq-header select{padding:4px 6px}
+
+  /* Kamu sudah memperlebar slider EQ, biar tetap rapi aku biarkan */
+  .bands{
+    display:flex; 
+    gap:14px;
+    justify-content:center;
+    padding-top:6px
+  }
+  .band{
+    display:flex; flex-direction:column; align-items:center; 
+    width:32px;
+  }
+  .eq-slider{
+    height:140px; width:26px; 
+    writing-mode: bt-lr; 
+    -webkit-appearance: slider-vertical;
+  }
+
+  .gain-label{font-size:11px; color:#33455a}
+  .freq{margin-top:4px; font-size:12px; color:#213145; font-weight:600}
+  .playlist{
+    height:220px; overflow:auto; background:linear-gradient(#e9edf3,#d7dde8);
+    border-top:1px solid var(--bevel1); border-bottom:1px solid var(--bevel2);
+  }
+  .track{
+    display:grid; grid-template-columns: 28px 1fr 52px; gap:8px; align-items:center;
+    padding:6px 8px; cursor:pointer; border-bottom:1px solid #c9d2df; color:#0d2235;
+  }
+  .track:hover{background:#dbe3ef}
+  .track.active{background:#bcd0f8}
+  .track .idx{opacity:.7; font-variant-numeric: tabular-nums}
+  .footer{padding:6px 8px; text-align:center; color:#32465b; font-size:12px}
+  input[type="range"]{ accent-color: var(--accent); }
+
+  /* Jika layar sangat sempit, pindahkan volume ke baris bawah */
+  @media (max-width: 520px){
+    .player{ width: 100%; }
+    .vol{ flex-basis: 100%; justify-content: flex-end; }
+  }
+</style>
+</head>
+<body>
+  <div class="player" id="dropZone">
+    <div class="topbar">
+      <div class="brand">SANDEX-PLAYER</div>
+      <div class="file-actions">
+        <label class="btn" for="filePicker">+ Tambah Lagu</label>
+        <button class="btn" id="clearList">Bersihkan</button>
+        <input type="file" id="filePicker" accept="audio/*" multiple hidden />
+      </div>
+    </div>
+
+    <div class="display">
+      <div class="track-title" id="trackTitle">— belum ada lagu —</div>
+      <div class="time">
+        <span id="currentTime">00:00</span>
+        <input type="range" id="progress" min="0" max="100" step="0.001" value="0" />
+        <span id="duration">00:00</span>
+      </div>
+    </div>
+
+    <!-- SPECTRUM ANALYZER -->
+    <div class="spectrum-container">
+      <canvas id="spectrumCanvas"></canvas>
+      <div class="spectrum-controls">
+        <button class="spectrum-btn active" id="spectrumToggle">Spectrum</button>
+        <button class="spectrum-btn" id="spectrumStyle">Bars</button>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button id="prev" title="Sebelumnya">⏮</button>
+      <button id="play" title="Play/Pause">▶️</button>
+      <button id="stop" title="Stop">⏹</button>
+      <button id="next" title="Berikutnya">⏭</button>
+
+      <button class="btn toggle" id="shuffle" title="Acak">Shuffle</button>
+      <button class="btn toggle" id="repeat" title="Ulangi playlist">Repeat</button>
+
+      <div class="vol">
+        <span>🔊</span>
+        <input type="range" id="volume" min="0" max="1" step="0.01" value="0.85" />
+      </div>
+    </div>
+
+    <div class="eq">
+      <div class="eq-header">
+        <span>Equalizer</span>
+        <label class="btn" style="display:inline-flex; align-items:center; gap:6px;">
+          <input type="checkbox" id="eqToggle" checked /> ON
+        </label>
+        <select id="preset">
+          <option value="flat">Preset: Flat</option>
+          <option value="rock">Rock</option>
+          <option value="pop">Pop</option>
+          <option value="jazz">Jazz</option>
+          <option value="bass">Bass Boost</option>
+          <option value="treble">Treble Boost</option>
+        </select>
+      </div>
+      <div class="bands" id="bands"></div>
+    </div>
+
+    <div class="playlist" id="playlist"></div>
+    <div class="footer"><small>Seret & lepas file audio ke sini • Klik item playlist untuk memutar</small></div>
+
+    <audio id="audio" crossorigin="anonymous"></audio>
+  </div>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+
+  const audio      = $('audio');
+  const filePicker = $('filePicker');
+  const playlistEl = $('playlist');
+  const titleEl    = $('trackTitle');
+  const progress   = $('progress');
+  const curTimeEl  = $('currentTime');
+  const durEl      = $('duration');
+  const playBtn    = $('play');
+  const stopBtn    = $('stop');
+  const prevBtn    = $('prev');
+  const nextBtn    = $('next');
+  const volume     = $('volume');
+  const shuffleBtn = $('shuffle');
+  const repeatBtn  = $('repeat');
+  const eqToggle   = $('eqToggle');
+  const presetSel  = $('preset');
+  const bandsWrap  = $('bands');
+  const clearBtn   = $('clearList');
+  const dropZone   = $('dropZone');
+
+  // Spectrum elements
+  const spectrumCanvas = $('spectrumCanvas');
+  const spectrumToggle = $('spectrumToggle');
+  const spectrumStyle = $('spectrumStyle');
+  const canvasCtx = spectrumCanvas.getContext('2d');
+
+  let tracks = []; // {name, url, duration, file}
+  let index = -1;
+  let shuffle = false;
+  let repeat = false;
+
+  // Equalizer/WebAudio + Spectrum
+  const freqs = [31,62,125,250,500,1000,2000,4000,8000,16000];
+  let audioCtx = null, sourceNode = null, filters = [], analyser = null;
+  let eqEnabled = true;
+  
+  // Spectrum variables
+  let spectrumEnabled = true;
+  let spectrumMode = 'bars'; // 'bars' or 'wave'
+  let animationId = null;
+  let dataArray = null;
+  let bufferLength = 0;
+
+  function ensureAudioGraph() {
+    if (audioCtx) return;
+    
+    try {
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      
+      // Create source node from audio element
+      sourceNode = audioCtx.createMediaElementSource(audio);
+
+      // Create analyser for spectrum
+      analyser = audioCtx.createAnalyser();
+      analyser.fftSize = 256;
+      analyser.smoothingTimeConstant = 0.85;
+      analyser.minDecibels = -90;
+      analyser.maxDecibels = -10;
+      
+      bufferLength = analyser.frequencyBinCount;
+      dataArray = new Uint8Array(bufferLength);
+
+      // Create EQ filters
+      filters = freqs.map((f, i) => {
+        const node = audioCtx.createBiquadFilter();
+        node.type = 'peaking';
+        node.frequency.value = f;
+        node.Q.value = 1.15;
+        const slider = bandsWrap.querySelector(`.eq-slider[data-i="${i}"]`);
+        node.gain.value = slider ? parseFloat(slider.value) : 0;
+        return node;
+      });
+
+      updateRouting();
+      setupCanvas();
+      
+      console.log('Audio graph initialized successfully');
+    } catch(e) {
+      console.error('Error initializing audio graph:', e);
+    }
+  }
+
+  function updateRouting() {
+    if (!audioCtx || !sourceNode) return;
+    
+    try {
+      // Disconnect all nodes first
+      sourceNode.disconnect();
+      filters.forEach(f => f.disconnect());
+      if (analyser) analyser.disconnect();
+    } catch(e) {
+      console.log('Disconnect error (normal):', e);
+    }
+    
+    try {
+      if (eqEnabled && filters.length > 0) {
+        // Route: source -> filters -> analyser -> destination
+        let node = sourceNode;
+        for (const f of filters) {
+          node.connect(f);
+          node = f;
+        }
+        node.connect(analyser);
+        analyser.connect(audioCtx.destination);
+      } else {
+        // Route: source -> analyser -> destination
+        sourceNode.connect(analyser);
+        analyser.connect(audioCtx.destination);
+      }
+      console.log('Audio routing updated');
+    } catch(e) {
+      console.error('Error updating routing:', e);
+    }
+  }
+
+  // Spectrum visualization
+  function setupCanvas() {
+    // Set canvas size
+    const container = spectrumCanvas.parentElement;
+    const rect = container.getBoundingClientRect();
+    
+    spectrumCanvas.width = Math.floor(rect.width - 90); // Account for controls
+    spectrumCanvas.height = 80;
+    
+    console.log('Canvas setup:', spectrumCanvas.width, 'x', spectrumCanvas.height);
+  }
+
+  function drawSpectrum() {
+    if (!spectrumEnabled || !analyser) {
+      if (animationId) {
+        cancelAnimationFrame(animationId);
+        animationId = null;
+      }
+      return;
+    }
+
+    animationId = requestAnimationFrame(drawSpectrum);
+    
+    // Get frequency data
+    analyser.getByteFrequencyData(dataArray);
+    
+    const width = spectrumCanvas.width;
+    const height = spectrumCanvas.height;
+    
+    // Clear canvas with dark background
+    canvasCtx.fillStyle = '#0a0e14';
+    canvasCtx.fillRect(0, 0, width, height);
+    
+    if (spectrumMode === 'bars') {
+      drawBars(width, height);
+    } else {
+      drawWave(width, height);
+    }
+  }
+
+  function drawBars(width, height) {
+    const barCount = 32;
+    const barWidth = Math.floor((width - (barCount + 1) * 2) / barCount);
+    const barGap = 2;
+    
+    for (let i = 0; i < barCount; i++) {
+      // Get average of frequency bins for this bar
+      const startIdx = Math.floor(i * bufferLength / barCount);
+      const endIdx = Math.floor((i + 1) * bufferLength / barCount);
+      let sum = 0;
+      for (let j = startIdx; j < endIdx; j++) {
+        sum += dataArray[j];
+      }
+      const average = sum / (endIdx - startIdx);
+      
+      const barHeight = Math.max(2, (average / 255) * height * 0.9);
+      
+      const x = barGap + i * (barWidth + barGap);
+      const y = height - barHeight;
+      
+      // Create gradient for each bar
+      const gradient = canvasCtx.createLinearGradient(0, y, 0, height);
+      
+      // Color based on frequency intensity
+      const intensity = average / 255;
+      if (intensity > 0.7) {
+        gradient.addColorStop(0, '#ff6b6b');
+        gradient.addColorStop(0.5, '#ff8c42');
+        gradient.addColorStop(1, '#ffd93d');
+      } else if (intensity > 0.4) {
+        gradient.addColorStop(0, '#6bcf7f');
+        gradient.addColorStop(0.5, '#4ea8de');
+        gradient.addColorStop(1, '#3b78ff');
+      } else {
+        gradient.addColorStop(0, '#2aa198');
+        gradient.addColorStop(0.5, '#1a7168');
+        gradient.addColorStop(1, '#0a4138');
+      }
+      
+      canvasCtx.fillStyle = gradient;
+      canvasCtx.fillRect(x, y, barWidth, barHeight);
+      
+      // Add top cap
+      canvasCtx.fillStyle = `rgba(255, 255, 255, ${intensity * 0.3})`;
+      canvasCtx.fillRect(x, y, barWidth, 2);
+    }
+  }
+
+  function drawWave(width, height) {
+    // Get time domain data for waveform
+    const waveData = new Uint8Array(analyser.fftSize);
+    analyser.getByteTimeDomainData(waveData);
+    
+    canvasCtx.lineWidth = 2;
+    canvasCtx.strokeStyle = '#3b78ff';
+    canvasCtx.shadowBlur = 10;
+    canvasCtx.shadowColor = '#3b78ff';
+    
+    canvasCtx.beginPath();
+    
+    const sliceWidth = width / waveData.length;
+    let x = 0;
+    
+    for (let i = 0; i < waveData.length; i++) {
+      const v = waveData[i] / 128.0;
+      const y = v * height / 2;
+      
+      if (i === 0) {
+        canvasCtx.moveTo(x, y);
+      } else {
+        canvasCtx.lineTo(x, y);
+      }
+      
+      x += sliceWidth;
+    }
+    
+    canvasCtx.stroke();
+    canvasCtx.shadowBlur = 0;
+  }
+
+  // Spectrum controls
+  spectrumToggle.addEventListener('click', () => {
+    spectrumEnabled = !spectrumEnabled;
+    spectrumToggle.classList.toggle('active', spectrumEnabled);
+    spectrumToggle.textContent = spectrumEnabled ? 'ON' : 'OFF';
+    
+    if (spectrumEnabled && !audio.paused) {
+      console.log('Starting spectrum visualization');
+      drawSpectrum();
+    } else {
+      console.log('Stopping spectrum visualization');
+      if (animationId) {
+        cancelAnimationFrame(animationId);
+        animationId = null;
+      }
+      // Clear canvas
+      canvasCtx.fillStyle = '#0a0e14';
+      canvasCtx.fillRect(0, 0, spectrumCanvas.width, spectrumCanvas.height);
+    }
+  });
+
+  spectrumStyle.addEventListener('click', () => {
+    if (spectrumMode === 'bars') {
+      spectrumMode = 'wave';
+      spectrumStyle.textContent = 'Wave';
+    } else {
+      spectrumMode = 'bars';
+      spectrumStyle.textContent = 'Bars';
+    }
+    console.log('Spectrum mode:', spectrumMode);
+  });
+
+  // Resize handler
+  window.addEventListener('resize', () => {
+    setupCanvas();
+  });
+
+  function buildEQUI() {
+    bandsWrap.innerHTML = '';
+    const freqs = [31,62,125,250,500,1000,2000,4000,8000,16000];
+    freqs.forEach((f, i) => {
+      const band = document.createElement('div');
+      band.className = 'band';
+      const up = document.createElement('div');
+      up.className = 'gain-label';
+      up.textContent = '+12 dB';
+      const slider = document.createElement('input');
+      slider.className = 'eq-slider';
+      slider.type='range';
+      slider.min=-12; slider.max=12; slider.step=0.1; slider.value=0;
+      slider.dataset.i = i;
+      slider.addEventListener('input', () => {
+        if (filters[i]) filters[i].gain.value = parseFloat(slider.value);
+        saveEQSettings();
+      });
+      const dn = document.createElement('div');
+      dn.className = 'gain-label';
+      dn.textContent = '-12 dB';
+      const label = document.createElement('div');
+      label.className = 'freq';
+      label.textContent = f >= 1000 ? (f/1000)+'k' : f;
+
+      band.appendChild(up);
+      band.appendChild(slider);
+      band.appendChild(dn);
+      band.appendChild(label);
+      bandsWrap.appendChild(band);
+    });
+  }
+
+  function applyPreset(name) {
+    const presets = {
+      flat:   [0,0,0,0,0,0,0,0,0,0],
+      rock:   [5,4,3,1,0,0,2,4,5,6],
+      pop:    [-1,2,4,5,3,0,2,3,2,1],
+      jazz:   [0,0,1.5,2,2,1.5,1,0.5,0,0],
+      bass:   [7,6,5,3,1,0,0,0,0,0],
+      treble: [0,0,0,0,0,2,4,6,7,8],
+    };
+    const vals = presets[name] || presets.flat;
+    bandsWrap.querySelectorAll('.eq-slider').forEach((sl,i) => {
+      sl.value = vals[i];
+      if (filters[i]) filters[i].gain.value = vals[i];
+    });
+    saveEQSettings();
+  }
+
+  eqToggle.addEventListener('change', () => {
+    eqEnabled = eqToggle.checked;
+    ensureAudioGraph();
+    updateRouting();
+    saveEQSettings();
+  });
+
+  presetSel.addEventListener('change', () => applyPreset(presetSel.value));
+
+  function saveEQSettings() {
+    const vals = Array.from(bandsWrap.querySelectorAll('.eq-slider')).map(s=>parseFloat(s.value));
+    localStorage.setItem('eqVals', JSON.stringify(vals));
+    localStorage.setItem('eqOn', eqToggle.checked ? '1' : '0');
+    localStorage.setItem('eqPreset', presetSel.value);
+  }
+  
+  function loadEQSettings() {
+    const vals = JSON.parse(localStorage.getItem('eqVals') || '[]');
+    if (vals.length === 10) {
+      bandsWrap.querySelectorAll('.eq-slider').forEach((s,i)=>{ s.value = vals[i]; });
+    }
+    const on = localStorage.getItem('eqOn');
+    if (on !== null) { eqToggle.checked = on === '1'; eqEnabled = eqToggle.checked; }
+    const p = localStorage.getItem('eqPreset');
+    if (p) presetSel.value = p;
+  }
+
+  // Time helpers
+  const fmt = (s) => {
+    if (!isFinite(s)) return '00:00';
+    const m = Math.floor(s/60), r = Math.floor(s%60);
+    return String(m).padStart(2,'0')+':'+String(r).padStart(2,'0');
+  };
+
+  // Playlist rendering
+  function renderPlaylist() {
+    playlistEl.innerHTML = tracks.map((t,i) => `
+      <div class="track ${i===index?'active':''}" data-i="${i}">
+        <div class="idx">${String(i+1).padStart(2,'0')}</div>
+        <div class="name" title="${t.name}">${t.name}</div>
+        <div class="dur">${t.duration?fmt(t.duration):'--:--'}</div>
+      </div>
+    `).join('') || `<div class="track"><div></div><div>Tambahkan file audio…</div><div></div></div>`;
+  }
+
+  playlistEl.addEventListener('click', (e) => {
+    const row = e.target.closest('.track');
+    if (!row) return;
+    const i = Number(row.dataset.i);
+    if (!isNaN(i)) playTrack(i);
+  });
+
+  // File handling
+  filePicker.addEventListener('change', (e) => addFiles(e.target.files));
+  window.addEventListener('dragover', (e) => { e.preventDefault(); dropZone.style.outline = '2px dashed #3b78ff'; });
+  window.addEventListener('dragleave', (e) => { dropZone.style.outline = ''; });
+  window.addEventListener('drop', (e) => {
+    e.preventDefault(); dropZone.style.outline='';
+    if (e.dataTransfer?.files?.length) addFiles(e.dataTransfer.files);
+  });
+
+  function addFiles(fileList) {
+    const files = [...fileList].filter(f =>
+      f.type.startsWith('audio/') || /\.(mp3|wav|ogg|m4a|aac|flac)$/i.test(f.name)
+    );
+    const added = files.map(f => {
+      const url = URL.createObjectURL(f);
+      return { name: f.name.replace(/\.[^/.]+$/,''), url, duration: 0, file: f };
+    });
+    tracks.push(...added);
+    renderPlaylist();
+    added.forEach(async (t) => {
+      t.duration = await getDuration(t.url);
+      renderPlaylist();
+    });
+    if (index === -1 && tracks.length) { playTrack(0); }
+  }
+
+  function getDuration(url) {
+    return new Promise(res => {
+      const a = new Audio();
+      a.preload = 'metadata';
+      a.src = url;
+      a.addEventListener('loadedmetadata', () => res(a.duration || 0), {once:true});
+      a.addEventListener('error', () => res(0), {once:true});
+    });
+  }
+
+  clearBtn.addEventListener('click', () => {
+    audio.pause();
+    if (animationId) {
+      cancelAnimationFrame(animationId);
+      animationId = null;
+    }
+    audio.removeAttribute('src'); audio.load();
+    tracks.forEach(t => { try{ URL.revokeObjectURL(t.url); }catch(e){} });
+    tracks = []; index = -1;
+    titleEl.textContent = '— belum ada lagu —';
+    progress.value = 0; curTimeEl.textContent='00:00'; durEl.textContent='00:00';
+    renderPlaylist();
+  });
+
+  // Transport controls
+  playBtn.addEventListener('click', async () => {
+    if (!tracks.length) { filePicker.click(); return; }
+    
+    // Ensure audio graph is initialized
+    ensureAudioGraph();
+    
+    if (!audio.src) loadCurrent();
+    
+    if (audio.paused) { 
+      try { 
+        await audio.play();
+        console.log('Audio playing, starting spectrum');
+        if (spectrumEnabled) {
+          drawSpectrum();
+        }
+      } catch(e) {
+        console.error('Play error:', e);
+      } 
+    } else { 
+      audio.pause();
+      if (animationId) {
+        cancelAnimationFrame(animationId);
+        animationId = null;
+      }
+    }
+    updatePlayIcon();
+  });
+
+  stopBtn.addEventListener('click', () => {
+    audio.pause(); 
+    audio.currentTime = 0; 
+    updatePlayIcon();
+    if (animationId) {
+      cancelAnimationFrame(animationId);
+      animationId = null;
+    }
+  });
+
+  prevBtn.addEventListener('click', () => {
+    if (!tracks.length) return;
+    if (audio.currentTime > 2) { audio.currentTime = 0; return; }
+    const nextIndex = index > 0 ? index - 1 : (repeat ? tracks.length - 1 : 0);
+    if (nextIndex !== index) playTrack(nextIndex);
+  });
+
+  nextBtn.addEventListener('click', () => nextTrack());
+
+  shuffleBtn.addEventListener('click', () => {
+    shuffle = !shuffle; shuffleBtn.classList.toggle('active', shuffle);
+  });
+  
+  repeatBtn.addEventListener('click', () => {
+    repeat = !repeat; repeatBtn.classList.toggle('active', repeat);
+  });
+
+  function nextTrack() {
+    if (!tracks.length) return;
+    let nextIndex = index + 1;
+    if (shuffle) {
+      if (tracks.length === 1) nextIndex = index;
+      else {
+        do { nextIndex = Math.floor(Math.random()*tracks.length); } while(nextIndex === index);
+      }
+    }
+    if (nextIndex >= tracks.length) {
+      if (repeat) nextIndex = 0; else { 
+        audio.pause(); 
+        updatePlayIcon(); 
+        if (animationId) {
+          cancelAnimationFrame(animationId);
+          animationId = null;
+        }
+        return; 
+      }
+    }
+    playTrack(nextIndex);
+  }
+
+  function playTrack(i) {
+    index = i;
+    loadCurrent();
+    ensureAudioGraph(); // Make sure audio graph is ready
+    audio.play().then(() => {
+      console.log('Track playing, starting spectrum');
+      if (spectrumEnabled) drawSpectrum();
+    }).catch((e) => {
+      console.error('Play error:', e);
+    });
+    updatePlayIcon();
+  }
+
+  function loadCurrent() {
+    const t = tracks[index];
+    if (!t) return;
+    audio.src = t.url;
+    titleEl.textContent = `${String(index+1).padStart(2,'0')}. ${t.name}`;
+    renderPlaylist();
+    [...playlistEl.querySelectorAll('.track')].forEach((el, i) => {
+      el.classList.toggle('active', i === index);
+    });
+  }
+
+  function updatePlayIcon(){ 
+    playBtn.textContent = audio.paused ? '▶️' : '⏸'; 
+  }
+
+  // Volume & progress
+  volume.addEventListener('input', () => { 
+    audio.volume = parseFloat(volume.value); 
+    localStorage.setItem('vol', audio.volume); 
+  });
+  audio.volume = parseFloat(localStorage.getItem('vol') || volume.value);
+  volume.value = audio.volume;
+
+  progress.addEventListener('input', () => {
+    if (isFinite(audio.duration)) audio.currentTime = (progress.value/100) * audio.duration;
+  });
+
+  audio.addEventListener('timeupdate', () => {
+    curTimeEl.textContent = fmt(audio.currentTime);
+    durEl.textContent = fmt(audio.duration);
+    if (isFinite(audio.duration)) progress.value = (audio.currentTime / audio.duration) * 100;
+  });
+  
+  audio.addEventListener('ended', () => {
+    if (animationId) {
+      cancelAnimationFrame(animationId);
+      animationId = null;
+    }
+    nextTrack();
+  });
+  
+  audio.addEventListener('pause', () => {
+    console.log('Audio paused, stopping spectrum');
+    if (animationId) {
+      cancelAnimationFrame(animationId);
+      animationId = null;
+    }
+  });
+  
+  audio.addEventListener('play', () => {
+    console.log('Audio play event, starting spectrum');
+    ensureAudioGraph();
+    if (spectrumEnabled) drawSpectrum();
+  });
+
+  // Keyboard shortcuts
+  document.addEventListener('keydown', (e) => {
+    if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+    if (e.code === 'Space') { e.preventDefault(); playBtn.click(); }
+    if (e.code === 'ArrowRight') audio.currentTime += 5;
+    if (e.code === 'ArrowLeft')  audio.currentTime -= 5;
+  });
+
+  // Init
+  buildEQUI();
+  loadEQSettings();
+  setupCanvas();
+  
+  // Initial canvas clear
+  canvasCtx.fillStyle = '#0a0e14';
+  canvasCtx.fillRect(0, 0, spectrumCanvas.width, spectrumCanvas.height);
+})();
+</script>
+</body>
+</html>
+    </div>
+
+    <!-- Kolom kanan iklan -->
+    <div class="ads-col">
+      <div class="ad-slot">
+        <script async type="application/javascript" src="https://a.magsrv.com/ad-provider.js"></script>
+        <ins class="eas6a97888e2" data-zoneid="5721898"></ins>
+        <script>(AdProvider = window.AdProvider || []).push({"serve": {}});</script>
+      </div>
+      <div class="ad-slot">
+        <script async type="application/javascript" src="https://a.magsrv.com/ad-provider.js"></script>
+        <ins class="eas6a97888e2" data-zoneid="5721898"></ins>
+        <script>(AdProvider = window.AdProvider || []).push({"serve": {}});</script>
+      </div>
+	  <div class="ad-slot">
+        <script async type="application/javascript" src="https://a.magsrv.com/ad-provider.js"></script>
+        <ins class="eas6a97888e2" data-zoneid="5721898"></ins>
+        <script>(AdProvider = window.AdProvider || []).push({"serve": {}});</script>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
